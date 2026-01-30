@@ -30,23 +30,31 @@ class CardFruta extends HTMLElement {
           position: relative;
           border-radius: 12px;
           overflow: hidden;
-          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
           cursor: pointer;
-          transition: transform 0.2s ease;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          background: #f5f5f5;
         }
 
         .card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+          transform: translateY(-6px) scale(1.02);
+          box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .card:active {
+          transform: translateY(-2px) scale(1.01);
         }
 
         .card-image {
+          position: absolute;
+          top: 0;
+          left: 0;
           width: 100%;
           height: 100%;
-          object-fit: cover;
           background-size: cover;
           background-position: center;
           background-repeat: no-repeat;
+          filter: brightness(1.05);
         }
 
         .card-content {
@@ -58,28 +66,42 @@ class CardFruta extends HTMLElement {
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          padding: 12px;
-          background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.3) 100%);
+          padding: 14px;
+          background: linear-gradient(to bottom, 
+            rgba(0,0,0,0.8) 0%, 
+            rgba(0,0,0,0.4) 30%, 
+            transparent 50%, 
+            rgba(0,0,0,0.2) 80%, 
+            rgba(0,0,0,0.6) 100%
+          );
+          box-sizing: border-box;
         }
 
         .fruit-name {
           color: white;
-          font-size: 18px;
-          font-weight: bold;
+          font-size: 16px;
+          font-weight: 700;
           margin: 0;
-          text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+          text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+          line-height: 1.2;
+          max-width: 90%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
 
         .fruit-price {
-          color: #4CAF50;
-          font-size: 20px;
-          font-weight: bold;
+          color: #2E7D32;
+          font-size: 18px;
+          font-weight: 800;
           margin: 0;
-          text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-          background-color: rgba(255, 255, 255, 0.9);
-          padding: 4px 8px;
-          border-radius: 6px;
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 255, 240, 0.9) 100%);
+          padding: 6px 10px;
+          border-radius: 8px;
           align-self: flex-end;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+          backdrop-filter: blur(4px);
+          border: 1px solid rgba(46, 125, 50, 0.2);
         }
       </style>
       
